@@ -29,6 +29,7 @@ def generate_launch_description():
             '/imu@sensor_msgs/msg/Imu[gz.msgs.IMU',
             '/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model',
         ],
+        parameters=[{'use_sim_time': True}],
         output='screen',
     )
     return LaunchDescription([

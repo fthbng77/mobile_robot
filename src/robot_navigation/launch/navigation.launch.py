@@ -38,26 +38,19 @@ def generate_launch_description():
             PathJoinSubstitution([FindPackageShare('robot_gazebo'), 'launch', 'simulation.launch.py'])
         )
     )
-    localization = IncludeLaunchDescription(
+    navigation = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            PathJoinSubstitution([FindPackageShare('nav2_bringup'), 'launch', 'localization_launch.py'])
+            PathJoinSubstitution([FindPackageShare('nav2_bringup'), 'launch', 'bringup_launch.py'])
         ),
         launch_arguments={
             'map': map_file,
             'params_file': params_file,
             'use_sim_time': 'true',
+            'slam': 'false',
+            'use_composition': 'false',
+            'use_keepout_zones': 'false',
+            'use_speed_zones': 'false',
         }.items(),
-    )
-    lifecycle_manager = Node(
-        package='nav2_lifecycle_manager',
-        executable='lifecycle_manager',
-        name='lifecycle_manager_localization',
-        parameters=[{
-            'use_sim_time': True,
-            'autostart': True,
-            'node_names': ['map_server', 'amcl'],
-        }],
-        output='screen',
     )
     rviz = Node(
         package='rviz2',
@@ -76,7 +69,6 @@ def generate_launch_description():
         declare_use_rviz,
         description,
         simulation,
-        localization,
-        lifecycle_manager,
+        navigation,
         rviz,
     ])

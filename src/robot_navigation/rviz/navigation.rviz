@@ -1,132 +1,176 @@
 Panels:
-  - Class: rviz_common/Displays
-    Name: Displays
+- Class: rviz_common/Displays
+  Name: Displays
 Visualization Manager:
-  Class: ""
+  Class: ''
   Displays:
-    - Class: rviz_default_plugins/Grid
-      Enabled: true
-      Name: Grid
-      Plane: XY
-      Plane Cell Count: 12
-      Cell Size: 1
-      Reference Frame: <Fixed Frame>
-      Offset:
-        X: 4.45
-        Y: -1.215
-        Z: 0
-      Line Style:
-        Line Width: 0.03
-        Value: Lines
-      Color: 160; 160; 164
-      Alpha: 0.5
-    - Class: rviz_default_plugins/Map
-      Enabled: true
-      Name: Map
-      Alpha: 0.8
-      Color Scheme: map
-      Draw Behind: true
-      Topic:
-        Depth: 1
-        Durability Policy: Transient Local
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: /map
-      Update Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: /map_updates
-      Use Timestamp: false
-    - Class: rviz_default_plugins/RobotModel
-      Enabled: true
-      Name: RobotModel
-      Description Source: Topic
-      Description Topic:
-        Depth: 5
-        Durability Policy: Transient Local
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: /robot_description
-      Visual Enabled: true
-      Collision Enabled: false
-      Alpha: 1
-    - Class: rviz_default_plugins/LaserScan
-      Enabled: true
-      Name: LaserScan
-      Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        History Policy: Keep Last
-        Reliability Policy: Best Effort
-        Value: /scan
-      Style: Points
-      Size (Pixels): 3
-      Size (m): 0.05
-      Color Transformer: FlatColor
-      Color: 255; 0; 0
-      Alpha: 1
-      Decay Time: 0
-      Queue Size: 10
-    - Class: rviz_default_plugins/TF
-      Enabled: true
-      Name: TF
-      Frame Timeout: 15
-      Frames:
-        All Enabled: true
-      Marker Scale: 0.6
-      Show Arrows: true
-      Show Axes: true
-      Show Names: true
-      Update Interval: 0
-    - Class: nav2_rviz_plugins/ParticleCloud
-      Enabled: true
-      Name: ParticleCloud
-      Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        Filter size: 10
-        History Policy: Keep Last
-        Reliability Policy: Best Effort
-        Value: /particle_cloud
-      Shape: Arrow (Flat)
-      Color: 0; 180; 0
-      Alpha: 1
-      Min Arrow Length: 0.02
-      Max Arrow Length: 0.3
-    - Class: rviz_default_plugins/PoseWithCovariance
-      Enabled: true
-      Name: AmclPose
-      Topic:
-        Depth: 5
-        Durability Policy: Transient Local
-        Filter size: 10
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: /amcl_pose
-      Shape: Arrow
-      Color: 255; 25; 0
-      Alpha: 1
-      Shaft Length: 0.5
-      Shaft Radius: 0.05
-      Head Length: 0.15
-      Head Radius: 0.1
-      Covariance:
+  - Class: rviz_default_plugins/Grid
+    Enabled: true
+    Name: Grid
+    Plane: XY
+    Plane Cell Count: 12
+    Cell Size: 1
+    Reference Frame: <Fixed Frame>
+    Offset:
+      X: 4.45
+      Y: -1.215
+      Z: 0
+    Line Style:
+      Line Width: 0.03
+      Value: Lines
+    Color: 160; 160; 164
+    Alpha: 0.5
+  - Class: rviz_default_plugins/Map
+    Enabled: true
+    Name: Map
+    Alpha: 0.8
+    Color Scheme: map
+    Draw Behind: true
+    Topic:
+      Depth: 1
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /map
+    Update Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /map_updates
+    Use Timestamp: false
+  - Class: rviz_default_plugins/RobotModel
+    Enabled: true
+    Name: RobotModel
+    Description Source: Topic
+    Description Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_description
+    Visual Enabled: true
+    Collision Enabled: false
+    Alpha: 1
+  - Class: rviz_default_plugins/LaserScan
+    Enabled: true
+    Name: LaserScan
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /scan
+    Style: Points
+    Size (Pixels): 3
+    Size (m): 0.05
+    Color Transformer: FlatColor
+    Color: 255; 0; 0
+    Alpha: 1
+    Decay Time: 0
+    Queue Size: 10
+  - Class: rviz_default_plugins/TF
+    Enabled: true
+    Name: TF
+    Frame Timeout: 15
+    Frames:
+      All Enabled: true
+    Marker Scale: 0.6
+    Show Arrows: true
+    Show Axes: true
+    Show Names: true
+    Update Interval: 0
+  - Class: nav2_rviz_plugins/ParticleCloud
+    Enabled: true
+    Name: ParticleCloud
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /particle_cloud
+    Shape: Arrow (Flat)
+    Color: 0; 180; 0
+    Alpha: 1
+    Min Arrow Length: 0.02
+    Max Arrow Length: 0.3
+  - Class: rviz_default_plugins/PoseWithCovariance
+    Enabled: true
+    Name: AmclPose
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /amcl_pose
+    Shape: Arrow
+    Color: 255; 25; 0
+    Alpha: 1
+    Shaft Length: 0.5
+    Shaft Radius: 0.05
+    Head Length: 0.15
+    Head Radius: 0.1
+    Covariance:
+      Value: true
+      Position:
         Value: true
-        Position:
-          Value: true
-          Color: 204; 51; 204
-          Alpha: 0.3
-          Scale: 1
-        Orientation:
-          Value: true
-          Frame: Local
-          Color: 255; 255; 127
-          Alpha: 0.5
-          Offset: 1
-          Scale: 1
-          Color Style: Unique
+        Color: 204; 51; 204
+        Alpha: 0.3
+        Scale: 1
+      Orientation:
+        Value: true
+        Frame: Local
+        Color: 255; 255; 127
+        Alpha: 0.5
+        Offset: 1
+        Scale: 1
+        Color Style: Unique
+  - Class: rviz_default_plugins/Path
+    Enabled: true
+    Name: Global Plan
+    Topic:
+      Value: /plan
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      Depth: 5
+    Color: 255; 0; 255
+    Line Style: Lines
+    Line Width: 0.03
+  - Class: rviz_default_plugins/Path
+    Enabled: true
+    Name: Local Plan
+    Topic:
+      Value: /controller_server/optimal_path
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      Depth: 5
+    Color: 0; 255; 0
+    Line Style: Lines
+    Line Width: 0.03
+  - Class: rviz_default_plugins/Map
+    Enabled: true
+    Name: Global Costmap
+    Topic:
+      Value: /global_costmap/costmap
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      Depth: 1
+    Color Scheme: costmap
+    Alpha: 0.5
+    Draw Behind: false
+  - Class: rviz_default_plugins/Map
+    Enabled: true
+    Name: Local Costmap
+    Topic:
+      Value: /local_costmap/costmap
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      Depth: 1
+    Color Scheme: costmap
+    Alpha: 0.5
+    Draw Behind: false
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
@@ -134,23 +178,29 @@ Visualization Manager:
     Frame Rate: 30
   Name: root
   Tools:
-    - Class: rviz_default_plugins/Interact
-      Hide Inactive Objects: true
-    - Class: rviz_default_plugins/MoveCamera
-    - Class: rviz_default_plugins/Select
-    - Class: rviz_default_plugins/FocusCamera
-    - Class: rviz_default_plugins/Measure
-      Line color: 128; 128; 0
-    - Class: rviz_default_plugins/SetInitialPose
-      Covariance x: 1.0
-      Covariance y: 1.0
-      Covariance yaw: 0.25
-      Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: /initialpose
+  - Class: rviz_default_plugins/Interact
+    Hide Inactive Objects: true
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+    Line color: 128; 128; 0
+  - Class: rviz_default_plugins/SetInitialPose
+    Covariance x: 1.0
+    Covariance y: 1.0
+    Covariance yaw: 0.25
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /initialpose
+  - Class: rviz_default_plugins/SetGoal
+    Topic:
+      Value: /goal_pose
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      Depth: 5
   Value: true
   Views:
     Current:
@@ -163,7 +213,7 @@ Visualization Manager:
       Value: TopDownOrtho (rviz_default_plugins)
       X: 4.45
       Y: -1.215
-    Saved: ~
+    Saved: null
 Window Geometry:
   Displays:
     collapsed: false

@@ -3,7 +3,7 @@ project(robot_navigation)
 
 find_package(ament_cmake REQUIRED)
 
-install(DIRECTORY launch config maps rviz
+install(DIRECTORY launch config maps rviz models
   DESTINATION share/${PROJECT_NAME}
 )
 

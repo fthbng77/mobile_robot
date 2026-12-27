@@ -150,6 +150,20 @@ RViz'de başlangıç pozunu gerektiğinde `2D Pose Estimate` ile düzeltin.
 ulaştığında diğer iki hedefi de sırayla aynı şekilde gönderin. RViz'deki
 Global Plan, Local Plan, Global Costmap ve Local Costmap katmanlarını izleyin.
 
+**Doğru başlangıç konumu gözlemi:** Gazebo ve RViz'in yan yana gösterildiği
+görüntüde robot, her iki görünümde de ortamın alt kısmında ve aynı iç duvarın
+solunda görülmektedir. RViz'de kayıtlı harita ve costmap katmanları açıktır.
+Bu tek görüntü, konum tahmininin hareket sırasında yakınsadığını veya LiDAR
+noktalarının tüm duvarlarla tam örtüştüğünü tek başına kanıtlamaz; bu kontroller
+robot hareket ettirilerek ayrıca yapılmalıdır.
+
+
+**Hareket sonrası gözlem:** Robot ilerledikten sonra Gazebo ve RViz'de yine
+aynı iç duvarın solunda görünmektedir. RViz'de parçacıklar robot çevresinde
+toplanmış, LiDAR noktalarının bir kısmı haritadaki duvarlara yakın görünmüştür.
+Tek bir görüntüyle yakınsamanın zaman içindeki seyri ve konum hatası ölçülemez.
+
+
 **Yanlış konum testi:** `2D Pose Estimate` ile bilerek yanlış ama harita içindeki
 boş bir poz seçin. Parçacık bulutunu ve LiDAR-duvar hizasını gözleyin; güvenli
 bir alanda robotu yavaşça hareket ettirip veya döndürüp tahmini izleyin.
@@ -157,6 +171,68 @@ AMCL her yanlış pozdan kendiliğinden toparlanmayabilir; düzelmezse gerçek
 konuma yakın yeniden başlangıç pozu verin. İlk durum, sonuç ve gerekli
 müdahaleyi ekran görüntüleriyle raporlayın. Manuel teleop ve Nav2 aynı anda
 hız komutu göndermemeli; aktif bir navigasyon hedefi varken teleop çalıştırmayın.
+
+**Yanlış konum testi gözlemi:** Gönderilen görüntüde Gazebo'da robot ortamın
+alt kısmında, RViz'deki tahmini ise sol üst bölgededir. Parçacıklar geniş bir
+alana dağılmış ve LiDAR noktaları haritadaki duvarlarla belirgin biçimde
+uyuşmamıştır. Bu görüntüde konum tahmini henüz doğru konumla örtüşmemektedir;
+ilk görüntü robot hareket ettirilmeden önce alınmıştır.
+
+
+**Yanlış başlangıçtan hareket sonrası:** Robot hareket ettirildikten sonra
+parçacıklar daha dar bir bölgede toplanmış görünse de LiDAR noktaları haritanın
+duvarlarıyla belirgin biçimde örtüşmemiştir. Bu denemede doğru konuma
+yakınsama doğrulanamamıştır. Gerçek konuma ve yöne yakın yeniden başlangıç pozu
+verildiğinde toparlanma olup olmadığı ayrıca test edilmelidir.
+
+
+**Elle düzeltme sonrası:** RViz'de `2D Pose Estimate` ile Gazebo'daki gerçek
+konuma ve yöne yakın bir başlangıç tahmini verildi. Ardından robot klavye ile
+döndürülüp hareket ettirildi. Sonraki görüntüde LiDAR noktaları önceki yanlış
+tahmine göre haritadaki duvar ve engellerle daha iyi örtüşmektedir. Bu denemede
+yanlış tahminden kendiliğinden toparlanma gözlenmemiş, elle başlangıç tahmini
+ve sonrasındaki hareketin ardından hizalama iyileşmiştir. Ayrı bir ölçüm
+yapılmadığından bu iki adımın katkıları ayrı ayrı belirlenememiştir; görüntü
+hassas bir konum hatası ölçümü sağlamamaktadır.
+
+
+**Üç hedef testi - görüntü kayıtları:** Üç görüntüde robot farklı konumlarda,
+Gazebo ve RViz'de benzer bölgelerde görülmektedir. Costmap katmanları ve rota
+çizgileri görüntülerde yer almaktadır. Testi yapan kişinin gözlemine göre robot,
+RViz'den sırayla verilen üç hedefin her birine ulaşarak durmuştur. Görüntüler
+tek başına her planın güncel olduğunu veya hedefe varış durumunu kanıtlamaz.
+
+- [Hedef 1 görüntüsü](docs/images/hedef1.png)
+- [Hedef 2 görüntüsü](docs/images/hedef2.png)
+- [Hedef 3 görüntüsü](docs/images/hedef3.png)
+
+**Yeni engel testi:** Harita kaydedildikten sonra navigasyon çalışırken başka
+bir terminalden aşağıdaki komutu çalıştırın. `-x` ve `-y` Gazebo dünya
+koordinatlarıdır; engeli önceden seçilmiş yol üzerindeki boş bir noktaya,
+robotun ve diğer cisimlerin içine gelmeyecek şekilde yerleştirin. Gerekirse
+rakamları değiştirin. Engelin haritada bulunmadığını ve robotun yerel costmap
+üzerinden tepkisini Gazebo ve RViz'de kaydedin.
+
+```bash
+source /opt/ros/lyrical/setup.bash
+source install/setup.bash
+ros2 run ros_gz_sim create -world obstacle_world -name new_obstacle \
+  -file "$(ros2 pkg prefix robot_navigation)/share/robot_navigation/models/new_obstacle.sdf" \
+  -x -3.0 -y 1.2 -z 0.3
+```
+
+Bu test gerçek bir kaçınma gözlemlenmedikçe tamamlanmış sayılmaz. Engel çok
+yakında veya geçidi tamamen kapatıyorsa robot durabilir ya da farklı bir rota
+arayabilir. Yerel planın engel çevresinde değişimini ve hedefe erişimi gösterin.
+
+**Yeni engel testi görüntüleri:** Gazebo'da turuncu engel robotun yakınında
+görülmektedir; RViz'de karşılık gelen bölgede lidar noktaları ve costmap alanı
+görünmektedir. Testi yapan kişinin gözlemine göre robot engelin etrafından
+otonom olarak geçip hedefine ulaşmıştır. İkinci görüntü robotu engelin diğer
+tarafında gösterir; iki sabit görüntü geçişin tamamını tek başına göstermez.
+
+- [Yeni engel: ilk görüntü](docs/images/yeni_engel1.png)
+- [Yeni engel: ikinci görüntü](docs/images/yeni_engel2.png)
 
 **TF ve zaman:** `ros2 run rqt_tf_tree rqt_tf_tree` ile
 `map → odom → base_link → lidar_link` zincirini kontrol edip ekran görüntüsü
@@ -187,6 +263,7 @@ kontrol edin. Yerel plan, robot hedefe giderken MPPI'nin
 - Haritalama sırasında ve kaydedilen haritada RViz görüntüleri.
 - Doğru ve yanlış başlangıç pozu, parçacık bulutu ve yanlış poz testinin sonucu.
 - Üç hedefin sıralı gösterimi; her hedefe ulaşılıp ulaşılmadığı.
+- Haritada olmayan yeni engel, yerel costmap ve robotun gerçek tepkisi.
 - TF ağacı ekran görüntüsü ve grup üyelerinin katkı tablosu.
 
 Bu sonuçlar simülasyonda gözlenip kaydedilmeden başarılı sayılmamalıdır. Canlı
